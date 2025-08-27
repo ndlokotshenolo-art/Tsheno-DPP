@@ -1,0 +1,203 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* PropStock Design System Colors */
+  --primary-blue: #003399;
+  --primary-blue-600: #0A3CCB;
+  --primary-blue-100: #E6F0FF;
+  --accent-green: #2ECC71;
+  --accent-green-700: #229954;
+  --neutral-900: #0F172A;
+  --neutral-700: #334155;
+  --neutral-400: #94A3B8;
+  --neutral-100: #F1F5F9;
+  --white: #FFFFFF;
+  --success: #22C55E;
+  --warning: #F59E0B;
+  --error: #EF4444;
+
+  /* Updated theme variables */
+  --font-size: 14px;
+  --background: var(--white);
+  --foreground: var(--neutral-900);
+  --card: var(--white);
+  --card-foreground: var(--neutral-900);
+  --popover: var(--white);
+  --popover-foreground: var(--neutral-900);
+  --primary: var(--primary-blue);
+  --primary-foreground: var(--white);
+  --secondary: var(--accent-green);
+  --secondary-foreground: var(--white);
+  --muted: var(--neutral-100);
+  --muted-foreground: var(--neutral-700);
+  --accent: var(--primary-blue-100);
+  --accent-foreground: var(--neutral-900);
+  --destructive: var(--error);
+  --destructive-foreground: var(--white);
+  --border: var(--neutral-400);
+  --input: transparent;
+  --input-background: var(--neutral-100);
+  --switch-background: var(--neutral-400);
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: var(--primary-blue);
+  --chart-1: var(--primary-blue);
+  --chart-2: var(--accent-green);
+  --chart-3: var(--neutral-700);
+  --chart-4: var(--success);
+  --chart-5: var(--warning);
+  --radius: 0.75rem; /* 12px */
+  --sidebar: var(--white);
+  --sidebar-foreground: var(--neutral-900);
+  --sidebar-primary: var(--primary-blue);
+  --sidebar-primary-foreground: var(--white);
+  --sidebar-accent: var(--neutral-100);
+  --sidebar-accent-foreground: var(--neutral-900);
+  --sidebar-border: var(--neutral-400);
+  --sidebar-ring: var(--primary-blue);
+}
+
+.dark {
+  --background: var(--neutral-900);
+  --foreground: var(--white);
+  --card: var(--neutral-900);
+  --card-foreground: var(--white);
+  --popover: var(--neutral-900);
+  --popover-foreground: var(--white);
+  --primary: var(--primary-blue-600);
+  --primary-foreground: var(--white);
+  --secondary: var(--accent-green);
+  --secondary-foreground: var(--white);
+  --muted: var(--neutral-700);
+  --muted-foreground: var(--neutral-400);
+  --accent: var(--neutral-700);
+  --accent-foreground: var(--white);
+  --destructive: var(--error);
+  --destructive-foreground: var(--white);
+  --border: var(--neutral-700);
+  --input: var(--neutral-700);
+  --ring: var(--primary-blue-600);
+  --chart-1: var(--primary-blue-600);
+  --chart-2: var(--accent-green);
+  --chart-3: var(--neutral-400);
+  --chart-4: var(--success);
+  --chart-5: var(--warning);
+  --sidebar: var(--neutral-900);
+  --sidebar-foreground: var(--white);
+  --sidebar-primary: var(--primary-blue-600);
+  --sidebar-primary-foreground: var(--white);
+  --sidebar-accent: var(--neutral-700);
+  --sidebar-accent-foreground: var(--white);
+  --sidebar-border: var(--neutral-700);
+  --sidebar-ring: var(--primary-blue-600);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/**
+ * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h4 {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    p {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+
+    label {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
